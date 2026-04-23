@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Colegio Mi Futuro</title>
+
+<!-- FUENTES BONITAS -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULOS */
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+h1 { font-size: 34px; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; }
+
+p {
+    line-height: 1.6;
+}
+
+/* MENÚ */
+nav {
+    background: rgba(0,0,0,0.85);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #00c3ff;
+}
+
+/* SECCIONES */
+section {
+    padding: 60px;
+    display: none;
+}
+
+#inicio {
+    display: block;
+}
+
+/* INICIO */
+#inicio {
+    background-image: url("img3.png");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+#inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+/* TARJETA (AHORA OSCURA TRANSPARENTE) */
+.contenido {
+    position: relative;
+    background: rgba(0,0,0,0.55); /* 👈 CAMBIO */
+    backdrop-filter: blur(10px);
+    color: white; /* 👈 CAMBIO */
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* CURSOS */
+.cursos {
+    background-image: url("img2.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.cursos .contenido {
+    background: rgba(0,0,0,0.55);
+    color: white;
+}
+
+/* CONTACTO */
+.contacto {
+    background: linear-gradient(
+        rgba(30,60,114,0.6),
+        rgba(42,82,152,0.6)
+    ),
+    url("img4.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* TEXTO CONTACTO */
+.contacto-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.contacto-info {
+    max-width: 500px;
+    background: rgba(0,0,0,0.4);
+    padding: 25px;
+    border-radius: 15px;
+    color: white;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.icono {
+    width: 50px;
+    height: 50px;
+    background: #1e3c72;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+/* BOTONES */
+button {
+    padding: 10px 20px;
+    margin-top: 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+
+<script>
+function mostrar(seccion) {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("cursos").style.display = "none";
+    document.getElementById("contacto").style.display = "none";
+
+    document.getElementById(seccion).style.display = "block";
+}
+</script>
+
+</head>
+<body>
+
+<nav>
+    <a onclick="mostrar('inicio')">Inicio</a>
+    <a onclick="mostrar('cursos')">Cursos</a>
+    <a onclick="mostrar('contacto')">Contacto</a>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio">
+    <div class="contenido">
+        <h1>Bienvenidos al Colegio Mi Futuro</h1>
+        <p>
+        Somos una institución educativa comprometida con la formación integral
+        de nuestros estudiantes, fomentando valores, liderazgo y excelencia académica.
+        </p>
+
+        <h2>Misión</h2>
+        <p>Formar estudiantes responsables, con valores y preparados para el futuro.</p>
+
+        <h2>Visión</h2>
+        <p>Ser un colegio reconocido por su calidad educativa.</p>
+
+        <h2>Valores</h2>
+        <ul>
+            <li>Respeto</li>
+            <li>Responsabilidad</li>
+            <li>Honestidad</li>
+            <li>Compromiso</li>
+        </ul>
+
+        <h2>¿Por qué elegirnos?</h2>
+        <ul>
+            <li>Docentes altamente capacitados</li>
+            <li>Ambiente seguro y moderno</li>
+            <li>Educación con tecnología</li>
+            <li>Actividades extracurriculares</li>
+        </ul>
+
+        <button onclick="mostrar('cursos')">Ver Cursos</button>
+    </div>
+</section>
+
+<!-- CURSOS -->
+<section id="cursos" class="cursos">
+    <div class="contenido">
+        <h2>Nuestros Cursos</h2>
+
+        <h3>📘 Educación Primaria</h3>
+        <p>Desarrollo de habilidades básicas en lectura, escritura y matemáticas.</p>
+
+        <h3>📗 Educación Secundaria</h3>
+        <p>Preparación académica con tecnología y pensamiento crítico.</p>
+
+        <button onclick="mostrar('contacto')">Ir a Contacto</button>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+    <div class="contacto-container">
+
+        <div class="contacto-info">
+            <h1>Contáctanos</h1>
+            <p>Estamos aquí para ayudarte.</p>
+
+            <div class="item">
+                <div class="icono">📧</div>
+                <div><strong>Correo</strong><br>colegio@mifuturo.edu.pe</div>
+            </div>
+
+            <div class="item">
+                <div class="icono">📞</div>
+                <div><strong>Teléfono</strong><br>(01) 123 4567</div>
+            </div>
+
+            <div class="item">
+                <div class="icono">📍</div>
+                <div><strong>Dirección</strong><br>Av. Educación 123 - Lima</div>
+            </div>
+
+            <div class="item">
+                <div class="icono">⏰</div>
+                <div><strong>Horario</strong><br>Lunes a Viernes<br>8:00 a.m. - 4:00 p.m.</div>
+            </div>
+
+            <button onclick="mostrar('inicio')">Volver</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Colegio Mi Futuro
+</footer>
+
+</body>
+</html>
